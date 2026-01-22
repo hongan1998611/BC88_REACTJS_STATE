@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Eyewear Virtual Try-On</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#F4A261", // Muted Orange for the overlay
+              "background-light": "#f3f4f6",
+              "background-dark": "#111827",
+              "overlay-text": "#4F46E5", // Indigo for the model name
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "2px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #888;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    </style>
+  </head>
+  <body
+    class="font-display bg-background-light dark:bg-background-dark min-h-screen relative overflow-x-hidden text-gray-800 dark:text-gray-100 transition-colors duration-300"
+  >
+    <div class="fixed inset-0 z-0">
+      <img
+        alt="Workspace background with laptop and tools"
+        class="w-full h-full object-cover grayscale opacity-40 dark:opacity-20"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB413WxgROB7ZhXVOsMN-FMfokzhRcfQczZfhqbwcBiFRG9gJ6UGjOzab9U0KZCi0umoxIwnQyiErsO0YqbGXL_gaSY_vf_rLuo4hnjsvgM_V5bCR1Egq1ExyLkYqWnQHcJLBlrkpPdZ5IF6RM1zW76VVMcjFqBCT78sJhVlnc7QRo6sxyKh4DdoUwYPhcTrx4uKLYQoh3_ssgzOG-ge0MDIVqhUliAAPjkBKR8iK--XquWx5z7oT3RJgSvRPmT7Kuy-mIH6tJ_BND"
+      />
+      <div class="absolute inset-0 bg-black/60 dark:bg-black/80"></div>
+    </div>
+    <div
+      class="relative z-10 container mx-auto px-4 py-8 flex flex-col items-center min-h-screen"
+    >
+      <header class="mb-10 text-center">
+        <h1
+          class="text-white text-xl md:text-2xl font-semibold tracking-widest uppercase shadow-sm"
+        >
+          Try Glasses App Online
+        </h1>
+      </header>
+      <main class="w-full max-w-5xl flex flex-col items-center gap-10">
+        <div
+          class="flex flex-col md:flex-row gap-8 md:gap-16 justify-center items-start w-full"
+        >
+          <div
+            class="relative group w-64 h-80 md:w-72 md:h-96 bg-gray-200 dark:bg-gray-700 shadow-2xl overflow-hidden transition-transform hover:scale-[1.01]"
+          >
+            <img
+              alt="Model wearing glasses"
+              class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfx0qkhJ3jfAS_9L_PE36h58itJYHCT1Zi42sT2toNqj-d-5HnRn9hEZSE8w4-643DUzADW-glNlYETHVHNCenRzvi8nUwYMTm87NUP2ypfGfEb8KhsJ8N_lB7YNv5zBGgpMCeHh7bItZDHnFHe8w-XYfkN0p2yYL8xMxj6Ypt0X5thO-ZLziHyNCvebr8HpxBFLGjx0SMWareyyKT6sybNMKD9YZ9Z0TT5W7Xgo1mCp0B--DyvU2VVp56Qde9yMaGT5WdXgDW36Ae"
+            />
+            <div
+              class="absolute bottom-0 left-0 w-full bg-primary p-4 bg-opacity-95 backdrop-blur-sm"
+            >
+              <h3 class="text-indigo-700 font-bold text-sm uppercase mb-1">
+                FENDI F8750
+              </h3>
+              <p class="text-white text-xs leading-relaxed font-light">
+                Light pink square lenses define these sunglasses, ending with
+                another of pearl effect tip.
+              </p>
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-80 md:w-72 md:h-96 bg-gray-200 dark:bg-gray-700 shadow-2xl overflow-hidden"
+          >
+            <img
+              alt="Model without glasses"
+              class="w-full h-full object-cover opacity-90"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAymYOLq8cQhUM9aOKKj9EiC-1lijDAkNiNjAIVC80gs4VcbGLISp6z_SBXA88tJNSa8a66EgVJqdcsJvcTvrhPAbE76xX-Ka1aH-JGPzTo507ipfl9GYEjkI-ZD_SJwRrLY8FvrY0FkkNzevEsohMUXtrTDfn-Tx8S6W38WTazCYKRzE7Sfg60dhcOsdVKHi_Z94TV8uXOejZ9mgU96N1RZDf-hc8osbsAxhMA14Rji_OqEZfuCTf1Pr-7KiNqcI3aeu7fSm1T8RdN"
+            />
+          </div>
+        </div>
+        <section
+          class="w-full max-w-4xl bg-white dark:bg-zinc-800 p-6 md:p-8 shadow-xl mt-4"
+        >
+          <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Brown Sunglasses"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6IHS8xehrdDWoEUojnOz3RkZ9dN7qm4dYUfMWTuHEjUlP6IX5llS0ia496mZs4B-CNjZl62SIfLr8Lj3F9_fk2hBel1uqzdVAW0_s_wsfqV6d8agLZETryFc_LfZ__K3m8caGOYO0plpkv81IRxc1cwK8PQALC5i6mweBP3l0OzxUXiRf9Yc02bGu0W1KtGMezQt1R_k4jYYGdx2UtyUArUf3jieA80vOntVWA0raVRuY2tPKhqKnzGoDjLoQsamvk62-86Ld84Rh"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="USA Flag Sunglasses"
+                class="w-10 h-8 object-contain group-hover:scale-110 transition-transform opacity-80"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4yUwuQnfboDlZlO1AinHIEOyBwIbnrZWSpAdIU0rUtbJPxg34eTyErZICBe8r1Jo5MDDKVYx_fafSVdZajsovG6BK3In-NCZnIhTAnKrdmwlI9_WcZKxxbJg9F03lOisoJ1OcRzuv6JGX4Y2ea9_Xa-h44XzUY4UT7h3J6_eqjYl71-Cbt8oNH84TiTmSp27LdKR-7Ov9t9e-wddufrXcOFs7589LkmNyCzeVFZqNNFtGl8KSW4hBFx8tam31qn0rQ3SBqBCkKCm5"
+                style="
+                  mask-image: url(&quot;https://img.icons8.com/ios-filled/50/000000/glasses.png&quot;);
+                  -webkit-mask-image: url(&quot;https://img.icons8.com/ios-filled/50/000000/glasses.png&quot;);
+                  mask-size: cover;
+                "
+              />
+              <div
+                class="absolute inset-0 flex items-center justify-center pointer-events-none"
+              >
+                <span class="text-xs font-bold text-blue-600">USA</span>
+              </div>
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Blue Aviators"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXylftZuLJoL_6dM09fznD0UqGKBmXYWJDJJsdmXXQLY1Mei_jhMFnAug96r7hcUjTfPnFRmryOUNCnsM4NpT2n0BhxoVLU-8im31MXjEv9cA2p9sYorvvRfL_8F4iOfo8wti0GF5uuE9wl75pTZCsLuu0iDPCsEcEBOEMRdANiYOhdjStSwdisbcVJdr6O85cgOqoihJpuM6TqcGk875tpd6eB4GQg0goecet35-pXvFFNER-_fNYuCwZ_9JMAiTR1oim2FOoTVmt"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Red Frames"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtBifoDsJB7xVWzRNBOR5HEYg8Zc1yP0j5UYFr2YKC6WheTGC8uC4_ZhBURWv8M89BmUwf2iJHV1TR5Ze8ROx43J_NXC2kQf1Ak_7UQzgKD-Gn92gSdDE7KcTXr_g6Arj9IroIXno9HSV2dTwvyQDTykzkd-BI5N1km0r7tw9OYyYKpgKQHeyTCOQggNl_tB5q9FtdU3XjBswkpR8YnY3zwePGyeviUNSEC3aYvl9DYYFr4PusbJY-i9lJXcIW3ClUT8WZQBTnCi3J"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Cat Eye"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_l-kPsixGv99rIlW1PLEFGPy6Y-j_EFTi-ACPAKyBCSCJYaqQ_mItRWi5qAgG5rXm2RIP6NGKLybQPB_VznxTJuTjBHaWZXZDEGdeUWq2YnDdNpyJed1hUiEgMS9wPjgvdVP4MLCHeWnsIyia_29vH6UekmOrXIuhpuaMg3TvhJoa1yLWMlrIxB--oAa_9Ls0WFJa5Spf8pZy1B6r8Cm1nEhLqmicEGqwwWkE3g019CJPTk6qPiB-Ek4QCp3ik7lTGc2iUrN88S1I"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Purple Lenses"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform filter hue-rotate-90"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA31ZHCsUPyTQI3N1YFNLjw5zHYErMCMk8vQ3GFAz4FZkUHV0xIqfsO8DZMwKm27w-R2wrSEDCq0jJZ4x5ZnC7VgnJhzJk2w0rvz0I4NYxgBAMSYPSYoYJrqvBFEqed35APvZLlZEHCebb6qdnU42UhAOmniSxU7AnYpYAVdq-s-GW9xc5y7woS-jDdO-eMYxv_y-U4LnZZqmUiilFqAV7qxCcbLmyip1u-S18wD-xDAL62-wHzgJb89lP0CH7UWyomGuXCUln9PNZe"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Tortoise Shell"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform filter sepia"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsGPQP7onD_7q_f07I0Wv_JyiZ_uGQioDMPTXL7dQBoYdoUQqpmRSv0b7HBFu46R9w3ccIPIzX5ZXoNJMnSiOcM8DppWMg9DNA1-9hs8IowsxHbN2949CdVQcN1j7O-Ygq5umIoETD1m7o7DSoZRbvTZVbSjEU10QPzjJJWI1-YzG_YWOLbNMvN1o2mXaH36XA4Ju_YCixSMvK_k0zwrjNwU04MCSWxrAZaFTVMVjK8sOLnJTzqnvXHynxiYI189U80qZF4CEu-MPi"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Dark Frames"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8PuqciRP2i2q0DeSdHpW2_I1CveglPJsJMSLCJ0KJ4Ol0VAlyQrIS9Q7Q1G6f7gqTploT75_l9IiX6hEwJMhm1CQ__bLnHea-VnU-BIM3B82uRfQYgcETDD_lWOErikLL2M818g8mQJcis1qVNd-WbOVns_4Ft92WOPL7UJ51huUDdttpmzL44b_TEvLnoTajusjtzNKNI_LETIFCDeYFhkeI1SUXEAHa8uRR32UvypFOo6iNzjou7Ip4psNbxXYfFjEn0atuXpg0"
+              />
+            </button>
+            <button
+              class="border border-gray-300 dark:border-zinc-600 hover:border-primary dark:hover:border-primary p-2 flex items-center justify-center h-16 bg-white dark:bg-zinc-700 transition-colors group"
+            >
+              <img
+                alt="Blue Square"
+                class="w-full h-full object-contain group-hover:scale-110 transition-transform"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV6PHnrpS51JoanG6Cr0dwTT7X202oLIdtQnCxf0bQ6crP1ug1b2iNoTLB3xL2KZK5OaOxsjSiS6SRKJQ-XUs0bFsR8dfU620WdI58XxKGTFLYkZjhq1c5t9QP4fRFDb_A1yyq3wD_vzf2BW3PT5wiTYw9JgC4-ZtJgsKc3cKFTB_r8nN291Wa3bHx7QaSKejvJsZIh0LM2h7YnrJA0tMPM_TjLpiDDonBHloVfbfrHyyvKHIzCh6j7DeUs4kUeAarwrsoUp-JQ9NO"
+              />
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
